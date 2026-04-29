@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIG Marketplace Africa — Fund. Verify. Connect.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #0A1628;
+      --navy2: #0f1f3d;
+      --navy3: #162850;
+      --gold: oklch(72% 0.18 75);
+      --gold2: oklch(62% 0.18 75);
+      --green: oklch(62% 0.18 155);
+      --white: #f8f7f4;
+      --white2: #eeecea;
+      --muted: #8a95a8;
+      --card-bg: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.08);
+      --radius: 16px;
+      --shadow: 0 4px 32px rgba(0,0,0,0.25);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1,h2,h3,h4,h5 { font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.2; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 72px;
+      background: rgba(10,22,40,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800; font-size: 1.25rem; color: var(--white);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+    .logo-mark {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), oklch(58% 0.18 75));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800; font-size: 1rem; color: var(--navy);
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      color: var(--white2); text-decoration: none; font-size: 0.9rem;
+      font-weight: 500; transition: color 0.2s; opacity: 0.8;
+    }
+    .nav-links a:hover { color: var(--gold); opacity: 1; }
+    .nav-right { display: flex; align-items: center; gap: 1rem; height: 100%; }
+    .lang-select {
+      background: transparent; border: 1px solid var(--border);
+      color: var(--white); padding: 6px 10px; border-radius: 8px;
+      font-size: 0.8rem; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    }
+    .lang-select option { background: var(--navy2); color: var(--white); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), oklch(64% 0.18 75));
+      color: var(--navy); font-weight: 700; font-size: 0.875rem;
+      padding: 10px 20px; border-radius: 10px; border: none;
+      cursor: pointer; font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(200,145,60,0.35); }
+    .btn-ghost {
+      background: transparent; border: 1px solid var(--border);
+      color: var(--white); font-weight: 600; font-size: 0.875rem;
+      padding: 10px 20px; border-radius: 10px; cursor: pointer;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      transition: border-color 0.2s, background 0.2s;
+      text-decoration: none; display: inline-block;
+    }
+    .btn-ghost:hover { border-color: var(--gold); background: rgba(200,145,60,0.08); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { width: 22px; height: 2px; background: var(--white); border-radius: 2px; transition: 0.3s; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid; align-items: center;
+      padding: 100px 5vw 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; max-width: 1200px; margin: 0 auto; width: 100%; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(200,145,60,0.12); border: 1px solid rgba(200,145,60,0.25);
+      color: var(--gold); font-size: 0.8rem; font-weight: 600;
+      padding: 6px 14px; border-radius: 100px; margin-bottom: 1.5rem;
+      font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: 0.05em; text-transform: uppercase;
+    }
+    .hero-eyebrow::before { content: ''; width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.3; } }
+    .hero h1 { font-size: clamp(2.4rem, 4.5vw, 3.8rem); font-weight: 800; line-height: 1.1; margin-bottom: 1.5rem; }
+    .hero h1 em { font-style: normal; color: var(--gold); }
+    .hero p { font-size: 1.1rem; line-height: 1.7; color: var(--muted); margin-bottom: 2.5rem; max-width: 500px; }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+    .hero-stats { display: flex; gap: 2.5rem; }
+    .stat-item { }
+    .stat-num { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.6rem; color: var(--white); }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+
+    /* Dashboard Preview */
+    .dashboard-preview {
+      position: relative; border-radius: 20px;
+      background: linear-gradient(135deg, var(--navy2), var(--navy3));
+      border: 1px solid var(--border); padding: 24px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5);
+    }
+    .dp-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .dp-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; }
+    .dp-badge { background: rgba(200,145,60,0.15); color: var(--gold); font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 100px; border: 1px solid rgba(200,145,60,0.2); }
+    .big-score-ring {
+      display: flex; align-items: center; gap: 20px; margin-bottom: 20px;
+      background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    }
+    .ring-chart { position: relative; width: 80px; height: 80px; flex-shrink: 0; }
+    .ring-chart svg { transform: rotate(-90deg); }
+    .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .ring-score { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.3rem; color: var(--gold); line-height: 1; }
+    .ring-label { font-size: 0.6rem; color: var(--muted); margin-top: 2px; }
+    .score-info h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+    .score-info p { font-size: 0.78rem; color: var(--muted); }
+    .score-bar { margin-top: 8px; height: 4px; background: rgba(255,255,255,0.08); border-radius: 2px; overflow: hidden; }
+    .score-bar-fill { height: 100%; width: 76%; background: linear-gradient(90deg, var(--gold2), var(--gold)); border-radius: 2px; }
+    .sme-cards { display: flex; flex-direction: column; gap: 10px; }
+    .sme-mini-card {
+      display: flex; align-items: center; gap: 12px;
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 14px;
+    }
+    .sme-avatar { width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; color: var(--navy); font-family: 'Plus Jakarta Sans', sans-serif; }
+    .sme-info { flex: 1; }
+    .sme-name { font-size: 0.82rem; font-weight: 600; }
+    .sme-sector { font-size: 0.72rem; color: var(--muted); }
+    .sme-score-badge { font-size: 0.72rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+    .score-high { background: rgba(50,200,120,0.15); color: #4ade80; }
+    .score-med { background: rgba(200,145,60,0.15); color: var(--gold); }
+    .floating-card {
+      position: absolute;
+      background: var(--navy2);
+      border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px 16px;
+      box-shadow: var(--shadow);
+      animation: float 4s ease-in-out infinite;
+    }
+    .floating-card.f1 { bottom: -20px; left: -30px; animation-delay: 0s; }
+    .floating-card.f2 { top: -15px; right: -20px; animation-delay: 2s; }
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .fc-label { font-size: 0.68rem; color: var(--muted); margin-bottom: 4px; }
+    .fc-val { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--green); }
+    .fc-sub { font-size: 0.68rem; color: var(--muted); }
+
+    /* BG elements */
+    .bg-glow {
+      position: absolute; border-radius: 50%; filter: blur(120px); pointer-events: none; z-index: 0;
+    }
+    .bg-glow.g1 { width: 600px; height: 600px; background: rgba(200,145,60,0.06); top: -100px; right: -100px; }
+    .bg-glow.g2 { width: 400px; height: 400px; background: rgba(50,100,200,0.08); bottom: 0; left: -100px; }
+    .hero-content { position: relative; z-index: 1; }
+
+    /* ── SECTIONS SHARED ── */
+    section { padding: 100px 5vw; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-eyebrow {
+      display: inline-block; color: var(--gold); font-size: 0.78rem; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .section-title { font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 800; margin-bottom: 1rem; }
+    .section-sub { font-size: 1.05rem; color: var(--muted); max-width: 560px; line-height: 1.7; }
+    .divider { width: 48px; height: 3px; background: linear-gradient(90deg, var(--gold), transparent); border-radius: 2px; margin: 1.5rem 0; }
+
+    /* ── TRUST BAR ── */
+    #trust {
+      padding: 28px 5vw;
+      background: rgba(255,255,255,0.02);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .trust-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; gap: 3rem; flex-wrap: wrap; justify-content: center; }
+    .trust-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; }
+    .trust-logos { display: flex; gap: 2.5rem; align-items: center; flex-wrap: wrap; justify-content: center; }
+    .trust-logo { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.9rem; color: rgba(255,255,255,0.25); letter-spacing: 0.05em; }
+
+    /* ── PROBLEM ── */
+    #problem { background: rgba(255,255,255,0.015); }
+    .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .problem-points { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+    .problem-point {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      padding: 20px; border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .problem-point:hover { border-color: rgba(200,145,60,0.3); transform: translateX(4px); }
+    .problem-icon { width: 44px; height: 44px; border-radius: 10px; background: rgba(255,80,80,0.1); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+    .problem-text h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+    .problem-text p { font-size: 0.875rem; color: var(--muted); line-height: 1.6; }
+    .problem-visual {
+      background: linear-gradient(135deg, var(--navy2), var(--navy3));
+      border-radius: 20px; border: 1px solid var(--border);
+      padding: 32px; position: relative; overflow: hidden;
+    }
+    .funnel-step {
+      background: rgba(255,80,80,0.08); border: 1px solid rgba(255,80,80,0.15);
+      border-radius: 10px; padding: 14px 18px; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .funnel-icon { font-size: 1.1rem; }
+    .funnel-text { font-size: 0.875rem; font-weight: 500; }
+    .funnel-x { margin-left: auto; color: #f87171; font-weight: 700; }
+
+    /* ── HOW IT WORKS ── */
+    #solution {}
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+    .step-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 20px; padding: 32px;
+      position: relative; overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+    .step-card:hover { transform: translateY(-6px); border-color: rgba(200,145,60,0.35); }
+    .step-num {
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+      font-size: 4rem; color: rgba(200,145,60,0.08); line-height: 1;
+      position: absolute; top: 16px; right: 20px;
+    }
+    .step-icon-wrap {
+      width: 56px; height: 56px; border-radius: 14px;
+      background: linear-gradient(135deg, rgba(200,145,60,0.2), rgba(200,145,60,0.05));
+      border: 1px solid rgba(200,145,60,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem; margin-bottom: 1.5rem;
+    }
+    .step-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.1rem; margin-bottom: 10px; }
+    .step-card p { font-size: 0.875rem; color: var(--muted); line-height: 1.7; }
+    .step-connector { display: flex; align-items: center; justify-content: center; margin-top: 1.5rem; }
+    .arrow-right { color: var(--gold); font-size: 1.2rem; }
+
+    /* ── FEATURES ── */
+    #features { background: rgba(255,255,255,0.015); }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+    .feature-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px;
+      transition: transform 0.3s, border-color 0.3s, background 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .feature-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .feature-card:hover { transform: translateY(-4px); border-color: rgba(200,145,60,0.25); background: rgba(255,255,255,0.06); }
+    .feature-card:hover::before { opacity: 1; }
+    .feature-icon { font-size: 1.8rem; margin-bottom: 1.2rem; }
+    .feature-card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1.05rem; margin-bottom: 10px; }
+    .feature-card p { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+    .feature-tag { display: inline-block; margin-top: 16px; font-size: 0.72rem; font-weight: 600; padding: 4px 10px; border-radius: 100px; background: rgba(200,145,60,0.1); color: var(--gold); border: 1px solid rgba(200,145,60,0.2); }
+
+    /* ── TRACTION ── */
+    #traction {
+      background: linear-gradient(135deg, var(--navy2), var(--navy3));
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .traction-inner { max-width: 1200px; margin: 0 auto; }
+    .traction-header { text-align: center; margin-bottom: 4rem; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-bottom: 3rem; }
+    .stat-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 20px; padding: 32px 24px; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .stat-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 60%; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .stat-big { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 2.8rem; color: var(--gold); margin-bottom: 8px; }
+    .stat-desc { font-size: 0.875rem; color: var(--muted); }
+
+    /* ── EXPLORE SMEs ── */
+    #explore {}
+    .explore-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem; }
+    .search-bar {
+      display: flex; gap: 1rem; align-items: center;
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 6px 6px 6px 18px;
+      flex: 1; max-width: 500px;
+    }
+    .search-bar input {
+      flex: 1; background: transparent; border: none; outline: none;
+      color: var(--white); font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+    }
+    .search-bar input::placeholder { color: var(--muted); }
+    .filters { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 2rem; }
+    .filter-btn {
+      background: var(--card-bg); border: 1px solid var(--border);
+      color: var(--white); font-size: 0.8rem; font-weight: 500;
+      padding: 8px 16px; border-radius: 100px; cursor: pointer;
+      font-family: 'DM Sans', sans-serif; transition: 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(200,145,60,0.08); }
+    .sme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .sme-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 20px; padding: 24px;
+      transition: transform 0.3s, border-color 0.3s;
+      cursor: pointer;
+    }
+    .sme-card:hover { transform: translateY(-4px); border-color: rgba(200,145,60,0.3); }
+    .sme-card-header { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+    .sme-logo { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--navy); flex-shrink: 0; }
+    .sme-card-meta h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1rem; }
+    .sme-card-meta p { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+    .sme-card-body { font-size: 0.845rem; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+    .sme-card-footer { display: flex; align-items: center; justify-content: space-between; }
+    .big-score-pill {
+      display: flex; align-items: center; gap: 6px;
+      background: rgba(200,145,60,0.1); border: 1px solid rgba(200,145,60,0.2);
+      border-radius: 8px; padding: 6px 12px;
+    }
+    .big-score-pill .score-val { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1rem; color: var(--gold); }
+    .big-score-pill .score-txt { font-size: 0.72rem; color: var(--muted); }
+    .funding-badge { background: rgba(50,200,120,0.1); color: #4ade80; font-size: 0.72rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(50,200,120,0.2); }
+    .industry-tag { background: rgba(100,150,255,0.1); color: #93c5fd; font-size: 0.72rem; font-weight: 500; padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(100,150,255,0.15); }
+    .load-more { text-align: center; margin-top: 2.5rem; }
+
+    /* ── INVESTOR ── */
+    #investors { background: rgba(255,255,255,0.015); }
+    .investor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .investor-features { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+    .inv-feature {
+      display: flex; gap: 1rem; align-items: flex-start;
+      padding: 18px; border-radius: 14px;
+      background: var(--card-bg); border: 1px solid var(--border);
+      transition: 0.3s;
+    }
+    .inv-feature:hover { border-color: rgba(200,145,60,0.3); }
+    .inv-icon { font-size: 1.3rem; flex-shrink: 0; margin-top: 2px; }
+    .inv-text h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 4px; }
+    .inv-text p { font-size: 0.83rem; color: var(--muted); line-height: 1.5; }
+    .investor-visual {
+      background: linear-gradient(135deg, var(--navy2), var(--navy3));
+      border-radius: 20px; border: 1px solid var(--border); padding: 28px;
+    }
+    .inv-dash-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .inv-dash-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.875rem; color: var(--muted); }
+    .inv-filters-mini { display: flex; gap: 6px; }
+    .inv-filter-tag { font-size: 0.7rem; padding: 4px 10px; border-radius: 6px; background: var(--card-bg); border: 1px solid var(--border); color: var(--muted); cursor: pointer; }
+    .inv-filter-tag.selected { background: rgba(200,145,60,0.15); border-color: var(--gold); color: var(--gold); }
+    .inv-sme-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px; border-radius: 12px; margin-bottom: 10px;
+      background: var(--card-bg); border: 1px solid var(--border);
+      transition: 0.2s; cursor: pointer;
+    }
+    .inv-sme-row:hover { border-color: rgba(200,145,60,0.3); }
+    .inv-sme-logo { width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; color: var(--navy); flex-shrink: 0; }
+    .inv-sme-info { flex: 1; }
+    .inv-sme-name { font-size: 0.875rem; font-weight: 600; }
+    .inv-sme-meta { font-size: 0.72rem; color: var(--muted); }
+    .inv-sme-score { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1rem; color: var(--gold); }
+    .inv-save-btn { background: rgba(200,145,60,0.1); border: 1px solid rgba(200,145,60,0.2); color: var(--gold); font-size: 0.72rem; font-weight: 600; padding: 5px 10px; border-radius: 6px; cursor: pointer; }
+
+    /* ── DASHBOARD ── */
+    #dashboard {}
+    .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .dash-panel {
+      background: linear-gradient(135deg, var(--navy2), var(--navy3));
+      border: 1px solid var(--border); border-radius: 24px; overflow: hidden;
+    }
+    .dash-panel-header {
+      padding: 20px 24px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .dash-panel-header h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 1rem; }
+    .dash-role { font-size: 0.72rem; font-weight: 600; padding: 4px 10px; border-radius: 100px; }
+    .role-sme { background: rgba(200,145,60,0.15); color: var(--gold); border: 1px solid rgba(200,145,60,0.2); }
+    .role-inv { background: rgba(100,150,255,0.15); color: #93c5fd; border: 1px solid rgba(100,150,255,0.2); }
+    .dash-panel-body { padding: 24px; }
+    .progress-item { margin-bottom: 16px; }
+    .progress-header { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .progress-label { font-size: 0.82rem; color: var(--muted); }
+    .progress-pct { font-size: 0.82rem; font-weight: 600; color: var(--gold); }
+    .progress-track { height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden; }
+    .progress-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--gold2), var(--gold)); transition: width 1.5s ease; }
+    .match-item {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px; border-radius: 10px; margin-bottom: 8px;
+      background: var(--card-bg); border: 1px solid var(--border);
+    }
+    .match-icon { width: 36px; height: 36px; border-radius: 8px; background: rgba(200,145,60,0.15); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .match-info h5 { font-size: 0.82rem; font-weight: 600; }
+    .match-info p { font-size: 0.72rem; color: var(--muted); }
+    .match-amount { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.875rem; color: var(--green); margin-left: auto; }
+
+    /* ── BUILD IN PUBLIC ── */
+    #buildpublic { background: rgba(255,255,255,0.015); }
+    .bip-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: start; margin-top: 3rem; }
+    .update-feed { display: flex; flex-direction: column; gap: 1rem; }
+    .update-item {
+      display: flex; gap: 1rem;
+      padding: 16px; border-radius: 14px;
+      background: var(--card-bg); border: 1px solid var(--border);
+      transition: 0.3s;
+    }
+    .update-item:hover { border-color: rgba(200,145,60,0.25); }
+    .update-date { font-size: 0.72rem; color: var(--gold); font-weight: 600; min-width: 60px; }
+    .update-text h5 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 0.875rem; margin-bottom: 4px; }
+    .update-text p { font-size: 0.8rem; color: var(--muted); }
+    .social-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .social-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 16px; padding: 20px;
+      transition: 0.3s;
+    }
+    .social-card:hover { border-color: rgba(200,145,60,0.3); transform: translateY(-3px); }
+    .social-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .social-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .social-card h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.9rem; }
+    .social-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+    .video-placeholder {
+      border-radius: 12px; overflow: hidden; margin-top: 12px;
+      background: linear-gradient(135deg, rgba(255,80,0,0.1), rgba(255,0,0,0.05));
+      border: 1px solid rgba(255,80,0,0.15);
+      height: 140px; display: flex; align-items: center; justify-content: center;
+    }
+    .play-btn { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,80,0,0.8); display: flex; align-items: center; justify-content: center; font-size: 1rem; cursor: pointer; }
+
+    /* ── UNIVERSITY ── */
+    #university {}
+    .uni-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .uni-features { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+    .uni-feature {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+      transition: 0.3s;
+    }
+    .uni-feature:hover { border-color: rgba(200,145,60,0.3); }
+    .uni-feature-icon { font-size: 1.5rem; margin-bottom: 10px; }
+    .uni-feature h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
+    .uni-feature p { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+    .uni-visual {
+      background: linear-gradient(135deg, var(--navy2), var(--navy3));
+      border: 1px solid var(--border); border-radius: 24px; padding: 32px;
+      position: relative; overflow: hidden;
+    }
+    .campus-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px; margin-bottom: 12px;
+      display: flex; align-items: center; gap: 14px;
+    }
+    .campus-logo { width: 44px; height: 44px; border-radius: 10px; background: rgba(200,145,60,0.15); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; }
+    .campus-info h5 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.875rem; }
+    .campus-info p { font-size: 0.75rem; color: var(--muted); }
+    .campus-count { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--gold); margin-left: auto; }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: rgba(255,255,255,0.015); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+    .testimonial-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px;
+      transition: 0.3s;
+    }
+    .testimonial-card:hover { border-color: rgba(200,145,60,0.3); transform: translateY(-4px); }
+    .stars { color: var(--gold); font-size: 0.875rem; margin-bottom: 1rem; letter-spacing: 2px; }
+    .testimonial-quote { font-size: 0.92rem; line-height: 1.7; color: var(--white2); margin-bottom: 1.5rem; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; color: var(--navy); flex-shrink: 0; }
+    .author-name { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.9rem; }
+    .author-role { font-size: 0.75rem; color: var(--muted); }
+
+    /* ── MONETIZATION ── */
+    #pricing {}
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+    .pricing-card {
+      background: var(--card-bg); border: 1px solid var(--border);
+      border-radius: 24px; padding: 32px;
+      position: relative; overflow: hidden;
+      transition: 0.3s;
+    }
+    .pricing-card.featured {
+      background: linear-gradient(135deg, rgba(200,145,60,0.1), rgba(200,145,60,0.03));
+      border-color: rgba(200,145,60,0.35);
+    }
+    .pricing-card:hover { transform: translateY(-4px); }
+    .pricing-badge { position: absolute; top: 16px; right: 16px; font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 100px; background: var(--gold); color: var(--navy); }
+    .pricing-tier { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; margin-bottom: 0.75rem; font-family: 'Plus Jakarta Sans', sans-serif; }
+    .pricing-price { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 2.4rem; color: var(--white); margin-bottom: 0.5rem; }
+    .pricing-price span { font-size: 1rem; color: var(--muted); }
+    .pricing-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; line-height: 1.5; }
+    .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 2rem; }
+    .pricing-features li { font-size: 0.85rem; display: flex; align-items: center; gap: 10px; }
+    .pricing-features li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; }
+    .pricing-features li.off::before { content: '×'; color: rgba(255,255,255,0.2); }
+    .pricing-features li.off { color: rgba(255,255,255,0.3); }
+
+    /* ── FINAL CTA ── */
+    #finalcta {
+      background: linear-gradient(135deg, var(--navy2), var(--navy3));
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .cta-glow { width: 400px; height: 400px; background: rgba(200,145,60,0.08); border-radius: 50%; filter: blur(100px); position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); pointer-events: none; }
+    #finalcta .section-inner { position: relative; }
+    #finalcta h2 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 800; margin-bottom: 1rem; }
+    #finalcta p { font-size: 1.05rem; color: var(--muted); max-width: 500px; margin: 0 auto 2.5rem; line-height: 1.7; }
+    .cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: rgba(0,0,0,0.3);
+      border-top: 1px solid var(--border);
+      padding: 60px 5vw 32px;
+    }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; max-width: 1200px; margin: 0 auto 3rem; }
+    .footer-brand p { font-size: 0.875rem; color: var(--muted); line-height: 1.7; margin: 1rem 0 1.5rem; max-width: 280px; }
+    .footer-socials { display: flex; gap: 0.75rem; }
+    .social-btn { width: 36px; height: 36px; border-radius: 8px; background: var(--card-bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 0.875rem; cursor: pointer; transition: 0.2s; text-decoration: none; color: var(--white); }
+    .social-btn:hover { border-color: var(--gold); color: var(--gold); }
+    .footer-col h5 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 0.9rem; margin-bottom: 1.2rem; color: var(--white); }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.75rem; }
+    .footer-col ul li a { color: var(--muted); text-decoration: none; font-size: 0.875rem; transition: color 0.2s; }
+    .footer-col ul li a:hover { color: var(--gold); }
+    .footer-bottom { max-width: 1200px; margin: 0 auto; padding-top: 2rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .footer-bottom p { font-size: 0.8rem; color: var(--muted); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .dashboard-preview { display: none; }
+      .problem-grid, .investor-grid, .uni-grid, .dashboard-grid, .bip-grid { grid-template-columns: 1fr; }
+      .steps-grid, .features-grid, .sme-grid, .testimonials-grid, .pricing-grid, .stats-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .social-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up-d1 { transition-delay: 0.1s; }
+    .fade-up-d2 { transition-delay: 0.2s; }
+    .fade-up-d3 { transition-delay: 0.3s; }
+    .fade-up-d4 { transition-delay: 0.4s; }
+    .fade-up-d5 { transition-delay: 0.5s; }
+
+    /* mobile nav */
+    .mobile-nav {
+      display: none; position: fixed; top: 72px; left: 0; right: 0; z-index: 99;
+      background: var(--navy2); border-bottom: 1px solid var(--border);
+      padding: 1.5rem 5vw;
+      flex-direction: column; gap: 1rem;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { color: var(--white2); text-decoration: none; font-size: 1rem; font-weight: 500; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a class="nav-logo" href="#">
+      <div class="logo-mark">BIG</div>
+      <span>Marketplace Africa</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#solution">How it Works</a></li>
+      <li><a href="#explore">Explore SMEs</a></li>
+      <li><a href="#investors">Investors</a></li>
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#buildpublic">About</a></li>
+    </ul>
+    <div class="nav-right">
+      <select class="lang-select" id="langSelect" onchange="setLanguage(this.value)">
+        <option value="en">🌍 English</option>
+        <option value="zu">isiZulu</option>
+        <option value="xh">isiXhosa</option>
+        <option value="af">Afrikaans</option>
+        <option value="nso">Sepedi</option>
+        <option value="tn">Setswana</option>
+        <option value="st">Sesotho</option>
+        <option value="ts">Xitsonga</option>
+        <option value="ss">siSwati</option>
+        <option value="ve">Tshivenda</option>
+        <option value="nr">isiNdebele</option>
+      </select>
+      <a href="#finalcta" class="btn-primary" id="nav-cta" style="font-size:0.75rem; padding:7px 14px; border-radius:8px;">Get Your BIG Score</a>
+    </div>
+    <div class="hamburger" onclick="toggleMobile()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#solution" onclick="toggleMobile()">How it Works</a>
+    <a href="#explore" onclick="toggleMobile()">Explore SMEs</a>
+    <a href="#investors" onclick="toggleMobile()">Investors</a>
+    <a href="#dashboard" onclick="toggleMobile()">Dashboard</a>
+    <a href="#finalcta" onclick="toggleMobile()">Get Your BIG Score</a>
+  </div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="bg-glow g1"></div>
+    <div class="bg-glow g2"></div>
+    <div class="hero-grid">
+      <div class="hero-content">
+        <div class="hero-eyebrow" data-i18n="eyebrow">Africa's #1 SME Funding Platform</div>
+        <h1 data-i18n="heroTitle">Get Your Business <em>Funded, Verified</em> & Connected in Africa</h1>
+        <p data-i18n="heroSub">Join Africa's SME funding ecosystem — build credibility with your BIG Score, connect with the right investors, and unlock growth opportunities across the continent.</p>
+        <div class="hero-ctas">
+          <a href="#finalcta" class="btn-primary" data-i18n="cta1">Get Your BIG Score →</a>
+          <a href="#explore" class="btn-ghost" data-i18n="cta2">Explore SMEs</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num" data-counter="2400" data-suffix="+">0</div>
+            <div class="stat-label" data-i18n="stat1">SMEs Onboarded</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-counter="340" data-suffix="+">0</div>
+            <div class="stat-label" data-i18n="stat2">Active Investors</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num" data-counter="120" data-suffix="M+">R0</div>
+            <div class="stat-label" data-i18n="stat3">Funding Facilitated</div>
+          </div>
+        </div>
+      </div>
+      <div style="position:relative; padding: 30px 30px 30px 10px;">
+        <div class="dashboard-preview">
+          <div class="dp-header">
+            <div class="dp-title">SME Dashboard</div>
+            <div class="dp-badge">● Live</div>
+          </div>
+          <div class="big-score-ring">
+            <div class="ring-chart">
+              <svg width="80" height="80" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="32" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="8"/>
+                <circle cx="40" cy="40" r="32" fill="none" stroke="oklch(72% 0.18 75)" stroke-width="8"
+                  stroke-dasharray="201" stroke-dashoffset="48" stroke-linecap="round"/>
+              </svg>
+              <div class="ring-center">
+                <div class="ring-score">76</div>
+                <div class="ring-label">Score</div>
+              </div>
+            </div>
+            <div class="score-info">
+              <h4>BIG Score — Strong</h4>
+              <p>Your business credibility rating is above average. Keep building.</p>
+              <div class="score-bar"><div class="score-bar-fill"></div></div>
+            </div>
+          </div>
+          <div class="sme-cards">
+            <div class="sme-mini-card">
+              <div class="sme-avatar" style="background: oklch(72% 0.18 75);">TG</div>
+              <div class="sme-info">
+                <div class="sme-name">TechGrow SA</div>
+                <div class="sme-sector">Fintech · Gauteng</div>
+              </div>
+              <div class="sme-score-badge score-high">84</div>
+            </div>
+            <div class="sme-mini-card">
+              <div class="sme-avatar" style="background: oklch(62% 0.18 155);">AF</div>
+              <div class="sme-info">
+                <div class="sme-name">AgroFresh Kenya</div>
+                <div class="sme-sector">AgriTech · Nairobi</div>
+              </div>
+              <div class="sme-score-badge score-med">71</div>
+            </div>
+            <div class="sme-mini-card">
+              <div class="sme-avatar" style="background: oklch(62% 0.18 245);">SL</div>
+              <div class="sme-info">
+                <div class="sme-name">SolarLink West</div>
+                <div class="sme-sector">CleanTech · Lagos</div>
+              </div>
+              <div class="sme-score-badge score-high">91</div>
+            </div>
+          </div>
+        </div>
+        <div class="floating-card f1">
+          <div class="fc-label">New Match</div>
+          <div class="fc-val">+R2.4M</div>
+          <div class="fc-sub">Funding opportunity</div>
+        </div>
+        <div class="floating-card f2">
+          <div class="fc-label">Verified Today</div>
+          <div class="fc-val">12 SMEs</div>
+          <div class="fc-sub">New BIG Scores issued</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div id="trust">
+    <div class="trust-inner">
+      <div class="trust-label" data-i18n="trustedBy">Supported by</div>
+      <div class="trust-logos">
+        <div class="trust-logo">SEDA</div>
+        <div class="trust-logo">NYDA</div>
+        <div class="trust-logo">SAVCA</div>
+        <div class="trust-logo">AfDB</div>
+        <div class="trust-logo">DTIC</div>
+        <div class="trust-logo">IDC</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
+  <section id="problem">
+    <div class="section-inner">
+      <div class="problem-grid">
+        <div class="fade-up">
+          <div class="section-eyebrow" data-i18n="problemEyebrow">The Problem</div>
+          <h2 class="section-title" data-i18n="problemTitle">Why Most SMEs Fail to Get Funding</h2>
+          <div class="divider"></div>
+          <p class="section-sub" data-i18n="problemSub">African SMEs represent over 90% of businesses but receive less than 10% of formal financing. The system is broken — we're fixing it.</p>
+          <div class="problem-points">
+            <div class="problem-point">
+              <div class="problem-icon">🔒</div>
+              <div class="problem-text">
+                <h4 data-i18n="p1">No Business Credibility</h4>
+                <p data-i18n="p1d">No standardised way to show investors that your business is legitimate and fundable.</p>
+              </div>
+            </div>
+            <div class="problem-point">
+              <div class="problem-icon">🚫</div>
+              <div class="problem-text">
+                <h4 data-i18n="p2">No Investor Access</h4>
+                <p data-i18n="p2d">SMEs have no structured channel to reach the right investors, funds, or opportunities.</p>
+              </div>
+            </div>
+            <div class="problem-point">
+              <div class="problem-icon">📋</div>
+              <div class="problem-text">
+                <h4 data-i18n="p3">No Structured Business Profile</h4>
+                <p data-i18n="p3d">Business data is fragmented — banks, CIPC, tax — no single source of truth.</p>
+              </div>
+            </div>
+            <div class="problem-point">
+              <div class="problem-icon">👁️</div>
+              <div class="problem-text">
+                <h4 data-i18n="p4">No Market Visibility</h4>
+                <p data-i18n="p4d">Great businesses go unnoticed because they have no platform to showcase their potential.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fade-up fade-up-d2">
+          <div class="problem-visual">
+            <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:0.85rem; color:var(--muted); margin-bottom:1.5rem; text-transform:uppercase; letter-spacing:0.07em;">Traditional Funding Journey</div>
+            <div class="funnel-step">
+              <div class="funnel-icon">📄</div>
+              <div class="funnel-text">Apply for funding</div>
+            </div>
+            <div style="text-align:center; color:var(--muted); font-size:0.8rem; padding:4px;">↓ months later</div>
+            <div class="funnel-step">
+              <div class="funnel-icon">🏦</div>
+              <div class="funnel-text">Bank requires 3 years of financials</div>
+              <div class="funnel-x">✗</div>
+            </div>
+            <div style="text-align:center; color:var(--muted); font-size:0.8rem; padding:4px;">↓ rejection</div>
+            <div class="funnel-step">
+              <div class="funnel-icon">❌</div>
+              <div class="funnel-text">Application declined — no feedback</div>
+              <div class="funnel-x">✗</div>
+            </div>
+            <div style="margin-top:24px; padding:16px; background:rgba(50,200,120,0.06); border:1px solid rgba(50,200,120,0.15); border-radius:12px; text-align:center;">
+              <div style="font-size:0.8rem; color:#4ade80; font-weight:600; margin-bottom:4px;">✓ With BIG Marketplace</div>
+              <div style="font-size:0.85rem; color:var(--white2);">Get matched in days, not months. Build your BIG Score first.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="solution">
+    <div class="section-inner">
+      <div class="fade-up" style="text-align:center; max-width:600px; margin:0 auto 3rem;">
+        <div class="section-eyebrow" data-i18n="howEyebrow">How It Works</div>
+        <h2 class="section-title" data-i18n="howTitle">From Unknown to Investor-Ready in 3 Steps</h2>
+        <p class="section-sub" style="margin:0 auto;" data-i18n="howSub">Our streamlined process takes your business from invisible to fundable — backed by real data and verified credibility.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card fade-up fade-up-d1">
+          <div class="step-num">01</div>
+          <div class="step-icon-wrap">🏢</div>
+          <h3 data-i18n="step1">Create Your Business Profile</h3>
+          <p data-i18n="step1d">Build a structured, investor-ready business profile with your financials, team, traction, and vision. Your digital business identity on the continent.</p>
+        </div>
+        <div class="step-card fade-up fade-up-d2">
+          <div class="step-num">02</div>
+          <div class="step-icon-wrap">⭐</div>
+          <h3 data-i18n="step2">Get Verified with a BIG Score</h3>
+          <p data-i18n="step2d">Our AI-powered BIG Score analyses your business credibility across 12 key metrics — giving investors an instant trust signal about your business.</p>
+        </div>
+        <div class="step-card fade-up fade-up-d3">
+          <div class="step-num">03</div>
+          <div class="step-icon-wrap">🤝</div>
+          <h3 data-i18n="step3">Match with Investors & Opportunities</h3>
+          <p data-i18n="step3d">Our matching engine connects you with investors, grants, accelerators and funding opportunities that fit your stage, sector, and growth plan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="section-inner">
+      <div class="fade-up" style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:1rem; margin-bottom:3rem;">
+        <div>
+          <div class="section-eyebrow" data-i18n="featEyebrow">Platform Features</div>
+          <h2 class="section-title" data-i18n="featTitle">Everything an African SME Needs to Grow</h2>
+        </div>
+        <p class="section-sub" data-i18n="featSub">Built from the ground up for the African business landscape.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card fade-up">
+          <div class="feature-icon">🧠</div>
+          <h3 data-i18n="f1">AI-Powered BIG Score</h3>
+          <p data-i18n="f1d">A proprietary credibility score built on 12 data points — financial health, legal standing, team quality, market traction and more. Your business reputation made quantifiable.</p>
+          <div class="feature-tag">Proprietary AI</div>
+        </div>
+        <div class="feature-card fade-up fade-up-d1">
+          <div class="feature-icon">✅</div>
+          <h3 data-i18n="f2">SME Verification System</h3>
+          <p data-i18n="f2d">Multi-layer verification including CIPC registration, tax compliance, director checks, and bank account verification. Investors trust verified businesses.</p>
+          <div class="feature-tag">Trust Layer</div>
+        </div>
+        <div class="feature-card fade-up fade-up-d2">
+          <div class="feature-icon">🎯</div>
+          <h3 data-i18n="f3">Investor Matching Engine</h3>
+          <p data-i18n="f3d">Smart matching based on sector, geography, funding stage, and investor mandate. No more cold emailing — get warm introductions to the right capital.</p>
+          <div class="feature-tag">Smart Matching</div>
+        </div>
+        <div class="feature-card fade-up fade-up-d1">
+          <div class="feature-icon">🌍</div>
+          <h3 data-i18n="f4">Business Exposure Marketplace</h3>
+          <p data-i18n="f4d">Your SME gets listed in Africa's premier business discovery network — reaching investors, corporates, procurement teams, and potential partners.</p>
+          <div class="feature-tag">Pan-African</div>
+        </div>
+        <div class="feature-card fade-up fade-up-d2">
+          <div class="feature-icon">💰</div>
+          <h3 data-i18n="f5">Funding Opportunity Network</h3>
+          <p data-i18n="f5d">Access curated grants, equity funding, debt finance, blended finance, and development capital — filtered to match your business profile and BIG Score.</p>
+          <div class="feature-tag">Live Deals</div>
+        </div>
+        <div class="feature-card fade-up fade-up-d3">
+          <div class="feature-icon">📊</div>
+          <h3 data-i18n="f6">Business Intelligence Dashboard</h3>
+          <p data-i18n="f6d">Track your funding readiness, monitor investor views, get improvement recommendations, and see how you compare to similar businesses in your sector.</p>
+          <div class="feature-tag">Analytics</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACTION -->
+  <section id="traction">
+    <div class="traction-inner">
+      <div class="traction-header fade-up">
+        <div class="section-eyebrow" data-i18n="tracEyebrow">Live Traction</div>
+        <h2 class="section-title" data-i18n="tracTitle">Africa's Fastest-Growing SME Network</h2>
+        <p class="section-sub" style="margin:0 auto;" data-i18n="tracSub">Real numbers. Real impact. Growing every day.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card fade-up">
+          <div class="stat-big" data-counter="2400" data-suffix="+">0</div>
+          <div class="stat-desc" data-i18n="ts1">SMEs Onboarded</div>
+        </div>
+        <div class="stat-card fade-up fade-up-d1">
+          <div class="stat-big" data-counter="340" data-suffix="+">0</div>
+          <div class="stat-desc" data-i18n="ts2">Active Investors</div>
+        </div>
+        <div class="stat-card fade-up fade-up-d2">
+          <div class="stat-big" data-counter="1850" data-suffix="+">0</div>
+          <div class="stat-desc" data-i18n="ts3">Matches Made</div>
+        </div>
+        <div class="stat-card fade-up fade-up-d3">
+          <div class="stat-big" data-counter="120" data-prefix="R" data-suffix="M+">R0</div>
+          <div class="stat-desc" data-i18n="ts4">Funding Facilitated</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPLORE SMEs -->
+  <section id="explore">
+    <div class="section-inner">
+      <div class="explore-header fade-up">
+        <div>
+          <div class="section-eyebrow" data-i18n="explEyebrow">SME Marketplace</div>
+          <h2 class="section-title" style="margin:0;" data-i18n="explTitle">Discover Africa's Best Businesses</h2>
+        </div>
+        <div class="search-bar">
+          <input type="text" placeholder="Search SMEs by name, sector, location..." />
+          <button class="btn-primary" style="white-space:nowrap; padding:8px 16px;">Search</button>
+        </div>
+      </div>
+      <div class="filters fade-up">
+        <button class="filter-btn active" onclick="filterSME(this, 'all')">All</button>
+        <button class="filter-btn" onclick="filterSME(this, 'fintech')">Fintech</button>
+        <button class="filter-btn" onclick="filterSME(this, 'agri')">AgriTech</button>
+        <button class="filter-btn" onclick="filterSME(this, 'clean')">CleanTech</button>
+        <button class="filter-btn" onclick="filterSME(this, 'health')">HealthTech</button>
+        <button class="filter-btn" onclick="filterSME(this, 'edu')">EdTech</button>
+        <button class="filter-btn" onclick="filterSME(this, 'retail')">Retail</button>
+        <button class="filter-btn" onclick="filterSME(this, 'mfg')">Manufacturing</button>
+      </div>
+      <div class="sme-grid" id="sme-grid">
+        <!-- cards injected by JS -->
+      </div>
+      <div class="load-more fade-up">
+        <a href="#finalcta" class="btn-ghost" style="margin-top:1rem;" data-i18n="viewAll">View All SMEs →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVESTORS -->
+  <section id="investors">
+    <div class="section-inner">
+      <div class="investor-grid">
+        <div class="fade-up">
+          <div class="section-eyebrow" data-i18n="invEyebrow">For Investors</div>
+          <h2 class="section-title" data-i18n="invTitle">Discover & Back Africa's Best SMEs</h2>
+          <div class="divider"></div>
+          <p class="section-sub" data-i18n="invSub">Access a curated pipeline of verified, scored, and ready-to-fund African businesses. Filter by sector, geography, stage, and BIG Score.</p>
+          <div class="investor-features">
+            <div class="inv-feature">
+              <div class="inv-icon">🔍</div>
+              <div class="inv-text">
+                <h4 data-i18n="if1">Browse Verified SMEs</h4>
+                <p data-i18n="if1d">Every business is verified through CIPC, tax compliance and multi-layer checks before listing.</p>
+              </div>
+            </div>
+            <div class="inv-feature">
+              <div class="inv-icon">⭐</div>
+              <div class="inv-text">
+                <h4 data-i18n="if2">Filter by BIG Score</h4>
+                <p data-i18n="if2d">Instantly prioritise high-quality deal flow using our proprietary credibility scoring system.</p>
+              </div>
+            </div>
+            <div class="inv-feature">
+              <div class="inv-icon">📌</div>
+              <div class="inv-text">
+                <h4 data-i18n="if3">Shortlist & Contact Founders</h4>
+                <p data-i18n="if3d">Save businesses to your watchlist and initiate direct conversations with founders in one click.</p>
+              </div>
+            </div>
+            <div class="inv-feature">
+              <div class="inv-icon">📈</div>
+              <div class="inv-text">
+                <h4 data-i18n="if4">Portfolio Analytics</h4>
+                <p data-i18n="if4d">Track all your invested or shortlisted businesses with real-time BIG Score updates and progress monitoring.</p>
+              </div>
+            </div>
+          </div>
+          <div style="margin-top:2rem; display:flex; gap:1rem; flex-wrap:wrap;">
+            <a href="#finalcta" class="btn-primary" data-i18n="joinInv">Join as Investor →</a>
+            <a href="#explore" class="btn-ghost" data-i18n="browseSME">Browse SMEs</a>
+          </div>
+        </div>
+        <div class="investor-visual fade-up fade-up-d2">
+          <div class="inv-dash-header">
+            <div class="inv-dash-title">Investor Deal Flow</div>
+            <div class="inv-filters-mini">
+              <div class="inv-filter-tag selected">All</div>
+              <div class="inv-filter-tag">Fintech</div>
+              <div class="inv-filter-tag">Agri</div>
+            </div>
+          </div>
+          <div class="inv-sme-row">
+            <div class="inv-sme-logo" style="background:oklch(72% 0.18 75);">TG</div>
+            <div class="inv-sme-info">
+              <div class="inv-sme-name">TechGrow SA</div>
+              <div class="inv-sme-meta">Fintech · Gauteng · Seed Stage</div>
+            </div>
+            <div class="inv-sme-score">84</div>
+            <div class="inv-save-btn">★ Save</div>
+          </div>
+          <div class="inv-sme-row">
+            <div class="inv-sme-logo" style="background:oklch(62% 0.18 155);">AF</div>
+            <div class="inv-sme-info">
+              <div class="inv-sme-name">AgroFresh Kenya</div>
+              <div class="inv-sme-meta">AgriTech · Nairobi · Series A</div>
+            </div>
+            <div class="inv-sme-score">91</div>
+            <div class="inv-save-btn">★ Save</div>
+          </div>
+          <div class="inv-sme-row">
+            <div class="inv-sme-logo" style="background:oklch(62% 0.18 245);">SL</div>
+            <div class="inv-sme-info">
+              <div class="inv-sme-name">SolarLink West</div>
+              <div class="inv-sme-meta">CleanTech · Lagos · Pre-Seed</div>
+            </div>
+            <div class="inv-sme-score">77</div>
+            <div class="inv-save-btn">★ Save</div>
+          </div>
+          <div class="inv-sme-row">
+            <div class="inv-sme-logo" style="background:oklch(62% 0.18 300);">HB</div>
+            <div class="inv-sme-info">
+              <div class="inv-sme-name">HealthBridge Zambia</div>
+              <div class="inv-sme-meta">HealthTech · Lusaka · Seed Stage</div>
+            </div>
+            <div class="inv-sme-score">88</div>
+            <div class="inv-save-btn">★ Save</div>
+          </div>
+          <div style="margin-top:16px; padding:14px; background:var(--card-bg); border:1px solid var(--border); border-radius:10px; display:flex; justify-content:space-between; align-items:center;">
+            <div style="font-size:0.8rem; color:var(--muted);">24 more matching businesses</div>
+            <div class="btn-primary" style="font-size:0.75rem; padding:6px 14px; cursor:pointer;">View All</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD PREVIEW -->
+  <section id="dashboard" style="background:rgba(255,255,255,0.015);">
+    <div class="section-inner">
+      <div class="fade-up" style="text-align:center; max-width:600px; margin:0 auto 3rem;">
+        <div class="section-eyebrow" data-i18n="dashEyebrow">Dashboard</div>
+        <h2 class="section-title" data-i18n="dashTitle">Your Command Center for Growth</h2>
+        <p class="section-sub" style="margin:0 auto;" data-i18n="dashSub">Whether you're an SME building credibility or an investor managing deal flow — your personalised dashboard has everything you need.</p>
+      </div>
+      <div class="dashboard-grid">
+        <div class="dash-panel fade-up">
+          <div class="dash-panel-header">
+            <h3 data-i18n="smePanel">SME Dashboard</h3>
+            <div class="dash-role role-sme" data-i18n="rolesSME">SME Owner</div>
+          </div>
+          <div class="dash-panel-body">
+            <div style="font-size:0.78rem; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:0.07em; margin-bottom:14px;" data-i18n="profileComp">Profile Completion</div>
+            <div class="progress-item">
+              <div class="progress-header">
+                <span class="progress-label" data-i18n="pr1">Business Registration</span>
+                <span class="progress-pct">100%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:100%;"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-header">
+                <span class="progress-label" data-i18n="pr2">Financial Documents</span>
+                <span class="progress-pct">80%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:80%;"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-header">
+                <span class="progress-label" data-i18n="pr3">BIG Score Verification</span>
+                <span class="progress-pct">76%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:76%;"></div></div>
+            </div>
+            <div class="progress-item">
+              <div class="progress-header">
+                <span class="progress-label" data-i18n="pr4">Team Profiles</span>
+                <span class="progress-pct">60%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:60%;"></div></div>
+            </div>
+            <div style="margin-top:20px; font-size:0.78rem; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:0.07em; margin-bottom:14px;" data-i18n="fundMatches">Funding Matches</div>
+            <div class="match-item">
+              <div class="match-icon">🏛️</div>
+              <div class="match-info">
+                <h5>SEDA Enterprise Fund</h5>
+                <p>Grant · Up to R5M · Apply by Jun 30</p>
+              </div>
+              <div class="match-amount">R5M</div>
+            </div>
+            <div class="match-item">
+              <div class="match-icon">💼</div>
+              <div class="match-info">
+                <h5>Knife Capital Series A</h5>
+                <p>Equity · R10M–R50M · Technology focus</p>
+              </div>
+              <div class="match-amount">R50M</div>
+            </div>
+          </div>
+        </div>
+        <div class="dash-panel fade-up fade-up-d2">
+          <div class="dash-panel-header">
+            <h3 data-i18n="invPanel">Investor Dashboard</h3>
+            <div class="dash-role role-inv" data-i18n="rolesInv">Investor</div>
+          </div>
+          <div class="dash-panel-body">
+            <div style="font-size:0.78rem; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:0.07em; margin-bottom:14px;" data-i18n="dealFlow">Deal Flow Feed</div>
+            <div class="match-item">
+              <div class="match-icon" style="background:rgba(100,150,255,0.1);">📊</div>
+              <div class="match-info">
+                <h5>TechGrow SA — BIG Score 84</h5>
+                <p>Fintech · Seed · Seeking R3M</p>
+              </div>
+              <div class="match-amount" style="font-size:0.75rem; white-space:nowrap;">2h ago</div>
+            </div>
+            <div class="match-item">
+              <div class="match-icon" style="background:rgba(100,150,255,0.1);">🌱</div>
+              <div class="match-info">
+                <h5>AgroFresh Kenya — BIG Score 91</h5>
+                <p>AgriTech · Series A · Seeking R12M</p>
+              </div>
+              <div class="match-amount" style="font-size:0.75rem; white-space:nowrap;">5h ago</div>
+            </div>
+            <div class="match-item">
+              <div class="match-icon" style="background:rgba(100,150,255,0.1);">☀️</div>
+              <div class="match-info">
+                <h5>SolarLink West — BIG Score 77</h5>
+                <p>CleanTech · Pre-Seed · Seeking R1.5M</p>
+              </div>
+              <div class="match-amount" style="font-size:0.75rem; white-space:nowrap;">1d ago</div>
+            </div>
+            <div style="margin-top:20px; display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:10px; padding:14px; text-align:center;">
+                <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:1.4rem; color:var(--gold);">12</div>
+                <div style="font-size:0.75rem; color:var(--muted);" data-i18n="saved">Saved SMEs</div>
+              </div>
+              <div style="background:var(--card-bg); border:1px solid var(--border); border-radius:10px; padding:14px; text-align:center;">
+                <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:1.4rem; color:var(--green);">3</div>
+                <div style="font-size:0.75rem; color:var(--muted);" data-i18n="inDue">In Due Diligence</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILD IN PUBLIC -->
+  <section id="buildpublic">
+    <div class="section-inner">
+      <div class="fade-up" style="margin-bottom:3rem;">
+        <div class="section-eyebrow" data-i18n="bipEyebrow">Build in Public</div>
+        <h2 class="section-title" data-i18n="bipTitle">Building BIG Marketplace in Public</h2>
+        <p class="section-sub" data-i18n="bipSub">We believe in radical transparency. Follow our journey as we build Africa's most trusted SME platform — live updates, real numbers, honest reflections.</p>
+      </div>
+      <div class="bip-grid">
+        <div class="update-feed">
+          <div class="update-item fade-up">
+            <div class="update-date">Apr 29</div>
+            <div class="update-text">
+              <h5>Launched BIG Score v2.0</h5>
+              <p>New AI model with 12 data points. First 200 SMEs scored this week.</p>
+            </div>
+          </div>
+          <div class="update-item fade-up fade-up-d1">
+            <div class="update-date">Apr 22</div>
+            <div class="update-text">
+              <h5>University Partnership — UJ + Wits</h5>
+              <p>Signed MoUs with 2 Johannesburg universities to onboard student entrepreneurs.</p>
+            </div>
+          </div>
+          <div class="update-item fade-up fade-up-d2">
+            <div class="update-date">Apr 15</div>
+            <div class="update-text">
+              <h5>Reached 2,400 SMEs Milestone</h5>
+              <p>Our community crossed 2,400 registered businesses. Growing at 300/month.</p>
+            </div>
+          </div>
+          <div class="update-item fade-up fade-up-d3">
+            <div class="update-date">Apr 8</div>
+            <div class="update-text">
+              <h5>R120M Funding Facilitated</h5>
+              <p>Crossed R120M in total funding connections made via the platform.</p>
+            </div>
+          </div>
+        </div>
+        <div class="social-grid fade-up fade-up-d1">
+          <div class="social-card" style="grid-column:1/-1;">
+            <div class="social-card-header">
+              <div class="social-icon" style="background:rgba(255,0,0,0.1);">▶</div>
+              <h4>Latest YouTube Update</h4>
+            </div>
+            <div class="video-placeholder">
+              <div class="play-btn">▶</div>
+            </div>
+            <p style="margin-top:10px; font-size:0.8rem;">Week 18: How We Onboarded 300 SMEs in 7 Days — Build in Public Series</p>
+          </div>
+          <div class="social-card">
+            <div class="social-card-header">
+              <div class="social-icon" style="background:rgba(0,120,220,0.1);">in</div>
+              <h4>LinkedIn</h4>
+            </div>
+            <p>We just crossed R120M in funding facilitated. 🙌 Here's how we did it — thread 👇</p>
+          </div>
+          <div class="social-card">
+            <div class="social-card-header">
+              <div class="social-icon" style="background:rgba(0,180,255,0.1);">𝕏</div>
+              <h4>X (Twitter)</h4>
+            </div>
+            <p>BIG Score v2 is live. 12 data points. Better matching. Faster verification. Try it free →</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNIVERSITY -->
+  <section id="university" style="background:rgba(255,255,255,0.015);">
+    <div class="section-inner">
+      <div class="uni-grid">
+        <div class="fade-up">
+          <div class="section-eyebrow" data-i18n="uniEyebrow">University Program</div>
+          <h2 class="section-title" data-i18n="uniTitle">Empowering Student Entrepreneurs Across Africa</h2>
+          <div class="divider"></div>
+          <p class="section-sub" data-i18n="uniSub">We partner with universities to build the next generation of African entrepreneurs — giving students access to BIG Score, investors, and funding from day one.</p>
+          <div class="uni-features">
+            <div class="uni-feature">
+              <div class="uni-feature-icon">🎓</div>
+              <h4 data-i18n="uf1">Campus Ambassador Program</h4>
+              <p data-i18n="uf1d">Student reps on every campus driving onboarding and awareness.</p>
+            </div>
+            <div class="uni-feature">
+              <div class="uni-feature-icon">🚀</div>
+              <h4 data-i18n="uf2">Student SME Onboarding</h4>
+              <p data-i18n="uf2d">Free BIG Score for registered student entrepreneurs.</p>
+            </div>
+            <div class="uni-feature">
+              <div class="uni-feature-icon">🤝</div>
+              <h4 data-i18n="uf3">University Partnerships</h4>
+              <p data-i18n="uf3d">Formal MoUs with leading African universities.</p>
+            </div>
+            <div class="uni-feature">
+              <div class="uni-feature-icon">🏆</div>
+              <h4 data-i18n="uf4">Startup Showcases</h4>
+              <p data-i18n="uf4d">Annual events connecting student startups with investors.</p>
+            </div>
+          </div>
+        </div>
+        <div class="uni-visual fade-up fade-up-d2">
+          <div style="font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:0.85rem; color:var(--muted); margin-bottom:1.5rem; text-transform:uppercase; letter-spacing:0.07em;">Partner Universities</div>
+          <div class="campus-card">
+            <div class="campus-logo">🎓</div>
+            <div class="campus-info">
+              <h5>University of Johannesburg</h5>
+              <p>Gauteng · 124 student SMEs</p>
+            </div>
+            <div class="campus-count">124</div>
+          </div>
+          <div class="campus-card">
+            <div class="campus-logo">🎓</div>
+            <div class="campus-info">
+              <h5>University of Cape Town</h5>
+              <p>Western Cape · 89 student SMEs</p>
+            </div>
+            <div class="campus-count">89</div>
+          </div>
+          <div class="campus-card">
+            <div class="campus-logo">🎓</div>
+            <div class="campus-info">
+              <h5>Wits Business School</h5>
+              <p>Gauteng · 76 student SMEs</p>
+            </div>
+            <div class="campus-count">76</div>
+          </div>
+          <div class="campus-card">
+            <div class="campus-logo">🎓</div>
+            <div class="campus-info">
+              <h5>University of Nairobi</h5>
+              <p>Kenya · 58 student SMEs</p>
+            </div>
+            <div class="campus-count">58</div>
+          </div>
+          <div style="margin-top:16px; display:flex; justify-content:space-between; align-items:center; padding:14px; background:var(--card-bg); border:1px solid var(--border); border-radius:10px;">
+            <div style="font-size:0.85rem; color:var(--muted);">+18 more partner universities</div>
+            <a href="#finalcta" class="btn-primary" style="font-size:0.75rem; padding:6px 14px;" data-i18n="applyUni">Apply →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-inner">
+      <div class="fade-up" style="text-align:center; max-width:600px; margin:0 auto 3rem;">
+        <div class="section-eyebrow" data-i18n="testEyebrow">Success Stories</div>
+        <h2 class="section-title" data-i18n="testTitle">Real Founders. Real Results.</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade-up">
+          <div class="stars">★★★★★</div>
+          <div class="testimonial-quote" data-i18n="t1q">"Within 3 weeks of getting our BIG Score, we had 4 investor meetings. We closed our seed round 6 months after joining BIG Marketplace. This platform changed our trajectory."</div>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:oklch(72% 0.18 75);">TN</div>
+            <div>
+              <div class="author-name">Thabo Nkosi</div>
+              <div class="author-role">CEO, TechGrow SA · Raised R3.2M</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-up fade-up-d1">
+          <div class="stars">★★★★★</div>
+          <div class="testimonial-quote" data-i18n="t2q">"As an investor, BIG Marketplace saves me 20+ hours a week on deal sourcing. The BIG Score means I only look at pre-qualified businesses. The quality of deals is exceptional."</div>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:oklch(62% 0.18 245);">ZM</div>
+            <div>
+              <div class="author-name">Zanele Mokoena</div>
+              <div class="author-role">Partner, Impact Capital Africa</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-up fade-up-d2">
+          <div class="stars">★★★★★</div>
+          <div class="testimonial-quote" data-i18n="t3q">"We were invisible before BIG Marketplace. Now we have 12 investor conversations active, a SEDA grant in progress, and our BIG Score is 88. Best investment of my business career."</div>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:oklch(62% 0.18 155);">AO</div>
+            <div>
+              <div class="author-name">Amara Osei</div>
+              <div class="author-role">Founder, AgroFresh Kenya</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing" style="background:rgba(255,255,255,0.015);">
+    <div class="section-inner">
+      <div class="fade-up" style="text-align:center; max-width:600px; margin:0 auto;">
+        <div class="section-eyebrow" data-i18n="pricEyebrow">Pricing</div>
+        <h2 class="section-title" data-i18n="pricTitle">Simple, Transparent Pricing</h2>
+        <p class="section-sub" style="margin:0 auto;" data-i18n="pricSub">Start free. Scale as you grow. No hidden fees, no contracts.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card fade-up">
+          <div class="pricing-tier" data-i18n="tier1">Starter</div>
+          <div class="pricing-price">Free <span>forever</span></div>
+          <div class="pricing-desc" data-i18n="tier1d">Perfect for SMEs just getting started on their funding journey.</div>
+          <ul class="pricing-features">
+            <li data-i18n="pf1a">Basic BIG Score</li>
+            <li data-i18n="pf1b">Business Profile Listing</li>
+            <li data-i18n="pf1c">3 Funding Matches / month</li>
+            <li class="off" data-i18n="pf1d">Priority Investor Visibility</li>
+            <li class="off" data-i18n="pf1e">Direct Investor Messaging</li>
+            <li class="off" data-i18n="pf1f">Analytics Dashboard</li>
+          </ul>
+          <a href="#finalcta" class="btn-ghost" style="width:100%; text-align:center;" data-i18n="startFree">Start Free</a>
+        </div>
+        <div class="pricing-card featured fade-up fade-up-d1">
+          <div class="pricing-badge">Most Popular</div>
+          <div class="pricing-tier" data-i18n="tier2">Growth</div>
+          <div class="pricing-price">R499 <span>/ month</span></div>
+          <div class="pricing-desc" data-i18n="tier2d">For SMEs serious about raising funding and building investor relationships.</div>
+          <ul class="pricing-features">
+            <li data-i18n="pf2a">Advanced BIG Score + History</li>
+            <li data-i18n="pf2b">Featured Marketplace Listing</li>
+            <li data-i18n="pf2c">Unlimited Funding Matches</li>
+            <li data-i18n="pf2d">Priority Investor Visibility</li>
+            <li data-i18n="pf2e">Direct Investor Messaging</li>
+            <li class="off" data-i18n="pf2f">White-Glove Onboarding</li>
+          </ul>
+          <a href="#finalcta" class="btn-primary" style="width:100%; text-align:center;" data-i18n="getGrowth">Get Started →</a>
+        </div>
+        <div class="pricing-card fade-up fade-up-d2">
+          <div class="pricing-tier" data-i18n="tier3">Enterprise</div>
+          <div class="pricing-price">Custom <span>pricing</span></div>
+          <div class="pricing-desc" data-i18n="tier3d">For institutions, incubators, and large portfolio companies needing full platform access.</div>
+          <ul class="pricing-features">
+            <li data-i18n="pf3a">Everything in Growth</li>
+            <li data-i18n="pf3b">White-Glove Onboarding</li>
+            <li data-i18n="pf3c">Analytics Dashboard</li>
+            <li data-i18n="pf3d">API Access</li>
+            <li data-i18n="pf3e">Custom BIG Score Reporting</li>
+            <li data-i18n="pf3f">Dedicated Account Manager</li>
+          </ul>
+          <a href="mailto:hello@bigmarketplace.africa" class="btn-ghost" style="width:100%; text-align:center;" data-i18n="contactUs">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section id="finalcta">
+    <div class="cta-glow"></div>
+    <div class="section-inner" style="text-align:center;">
+      <div class="section-eyebrow fade-up" data-i18n="ctaEyebrow">Get Started Today</div>
+      <h2 class="fade-up fade-up-d1" data-i18n="ctaTitle">Start Building Your<br>Business Future Today</h2>
+      <p class="fade-up fade-up-d2" data-i18n="ctaSub">Join 2,400+ African SMEs who are building credibility, attracting investors, and securing funding through BIG Marketplace.</p>
+      <div class="cta-buttons fade-up fade-up-d3">
+        <a href="#" class="btn-primary" style="padding:14px 28px; font-size:1rem;" data-i18n="ctaBtn1">Get Verified Now →</a>
+        <a href="#explore" class="btn-ghost" style="padding:14px 28px; font-size:1rem;" data-i18n="ctaBtn2">Join BIG Marketplace</a>
+      </div>
+      <div style="margin-top:3rem; display:flex; gap:3rem; justify-content:center; flex-wrap:wrap;">
+        <div style="display:flex; align-items:center; gap:8px; color:var(--muted); font-size:0.85rem;">
+          <span style="color:var(--green);">✓</span> <span data-i18n="t1">Free to join</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; color:var(--muted); font-size:0.85rem;">
+          <span style="color:var(--green);">✓</span> <span data-i18n="t2">BIG Score in 24hrs</span>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; color:var(--muted); font-size:0.85rem;">
+          <span style="color:var(--green);">✓</span> <span data-i18n="t3">No credit card required</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="nav-logo" href="#" style="margin-bottom:0;">
+          <div class="logo-mark">BIG</div>
+          <span>Marketplace Africa</span>
+        </a>
+        <p data-i18n="footerDesc">Africa's SME funding, verification, and business intelligence network. Building the financial infrastructure for Africa's next generation of entrepreneurs.</p>
+        <div class="footer-socials">
+          <a class="social-btn" href="#">in</a>
+          <a class="social-btn" href="#">𝕏</a>
+          <a class="social-btn" href="#">▶</a>
+          <a class="social-btn" href="#">f</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="platform">Platform</h5>
+        <ul>
+          <li><a href="#solution" data-i18n="howWork">How It Works</a></li>
+          <li><a href="#features" data-i18n="featLink">Features</a></li>
+          <li><a href="#pricing" data-i18n="pricLink">Pricing</a></li>
+          <li><a href="#dashboard" data-i18n="dashLink">Dashboard</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="company">Company</h5>
+        <ul>
+          <li><a href="#buildpublic" data-i18n="about">About Us</a></li>
+          <li><a href="#" data-i18n="careers">Careers</a></li>
+          <li><a href="#university" data-i18n="uni">Universities</a></li>
+          <li><a href="mailto:hello@bigmarketplace.africa" data-i18n="contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5 data-i18n="legal">Legal</h5>
+        <ul>
+          <li><a href="#" data-i18n="privacy">Privacy Policy</a></li>
+          <li><a href="#" data-i18n="terms">Terms of Service</a></li>
+          <li><a href="#" data-i18n="popia">POPIA Compliance</a></li>
+          <li><a href="#" data-i18n="cookies">Cookie Policy</a></li>
+        </ul>
+        <div style="margin-top:1.5rem;">
+          <select class="lang-select" onchange="setLanguage(this.value)">
+            <option value="en">🌍 English</option>
+            <option value="zu">isiZulu</option>
+            <option value="xh">isiXhosa</option>
+            <option value="af">Afrikaans</option>
+            <option value="nso">Sepedi</option>
+            <option value="tn">Setswana</option>
+            <option value="st">Sesotho</option>
+            <option value="ts">Xitsonga</option>
+            <option value="ss">siSwati</option>
+            <option value="ve">Tshivenda</option>
+            <option value="nr">isiNdebele</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 BIG Marketplace Africa (Pty) Ltd. All rights reserved.</p>
+      <p>🌍 Built in Africa, for Africa</p>
+    </div>
+  </footer>
+
+  <script>
+    // ── I18N TRANSLATIONS ──
+    const translations = {
+      en: {},
+      zu: {
+        eyebrow: "Inkundla Yokukhulisa Amabhizinisi eAfrika",
+        heroTitle: "Thola Uxhaso Lwezimali, Iqinisekiswe & Xhumana eAfrika",
+        heroSub: "Joyina uhlelo lwe-SME funding eAfrika — akha ukwethembeka nge-BIG Score yakho.",
+        cta1: "Thola I-BIG Score Yakho →",
+        cta2: "Hlola Amabhizinisi",
+        stat1: "Amabhizinisi Aqopha",
+        stat2: "Abatyali Abagqibe",
+        stat3: "Uxhaso Oluxhaswe",
+        nav_cta: "Thola I-BIG Score"
+      },
+      xh: {
+        eyebrow: "IPlatform Yoxhaso LweSME e-Afrika",
+        heroTitle: "Fumana Uxhaso Lwezimali, Qinisekiswa & Xhuma e-Afrika",
+        heroSub: "Joyina inkqubo yoxhaso lweSME e-Afrika — yakha unotsho nge-BIG Score yakho.",
+        cta1: "Fumana I-BIG Score Yakho →",
+        cta2: "Phanda AmaShishini",
+      },
+      af: {
+        eyebrow: "Afrika se #1 KMO-Befondsingplatform",
+        heroTitle: "Kry Jou Besigheid Befonds, Geverifieer & Verbind in Afrika",
+        heroSub: "Sluit aan by Afrika se KMO-befondsingsekostelsel — bou geloofwaardigheid met jou BIG-telling.",
+        cta1: "Kry Jou BIG-Telling →",
+        cta2: "Verken KMO's",
+        stat1: "KMO's Aangemeld",
+        stat2: "Aktiewe Beleggers",
+        stat3: "Befondsing Gefasiliteer",
+      }
+    };
+
+    function setLanguage(lang) {
+      const t = translations[lang] || {};
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[key]) el.textContent = t[key];
+        else if (translations.en[key]) el.textContent = translations.en[key];
+      });
+      // sync both selects
+      document.querySelectorAll('.lang-select').forEach(s => s.value = lang);
+    }
+
+    // ── COUNTER ANIMATION ──
+    function animateCounter(el) {
+      const target = parseInt(el.getAttribute('data-counter'));
+      const prefix = el.getAttribute('data-prefix') || '';
+      const suffix = el.getAttribute('data-suffix') || '';
+      const duration = 2000;
+      const start = performance.now();
+      function update(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 3);
+        el.textContent = prefix + Math.floor(ease * target).toLocaleString() + suffix;
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+
+    // ── INTERSECTION OBSERVER ──
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          if (entry.target.hasAttribute('data-counter')) animateCounter(entry.target);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-up, [data-counter]').forEach(el => io.observe(el));
+
+    // ── MOBILE NAV ──
+    function toggleMobile() {
+      document.getElementById('mobileNav').classList.toggle('open');
+    }
+
+    // ── SME CARDS DATA ──
+    const smes = [
+      { id:'TG', color:'oklch(72% 0.18 75)', name:'TechGrow SA', loc:'Fintech · Gauteng, SA', desc:'AI-powered payment infrastructure for unbanked communities in Southern Africa.', score:84, readiness:'Investor Ready', industry:'fintech', tag:'Fintech' },
+      { id:'AF', color:'oklch(62% 0.18 155)', name:'AgroFresh Kenya', loc:'AgriTech · Nairobi, Kenya', desc:'Supply chain tech connecting 12,000 smallholder farmers to premium urban markets.', score:91, readiness:'Raising Now', industry:'agri', tag:'AgriTech' },
+      { id:'SL', color:'oklch(62% 0.18 245)', name:'SolarLink West', loc:'CleanTech · Lagos, Nigeria', desc:'Modular solar micro-grids providing affordable energy to off-grid communities.', score:77, readiness:'Seeking Grants', industry:'clean', tag:'CleanTech' },
+      { id:'HB', color:'oklch(62% 0.18 300)', name:'HealthBridge Zambia', loc:'HealthTech · Lusaka, Zambia', desc:'Telemedicine platform serving 50,000+ rural patients across Zambia and Zimbabwe.', score:88, readiness:'Investor Ready', industry:'health', tag:'HealthTech' },
+      { id:'ES', color:'oklch(72% 0.18 200)', name:'EduSpark Rwanda', loc:'EdTech · Kigali, Rwanda', desc:'Gamified STEM learning for primary school students across East Africa.', score:79, readiness:'Pre-Seed', industry:'edu', tag:'EdTech' },
+      { id:'FM', color:'oklch(68% 0.18 45)', name:'FashionMoja Nairobi', loc:'Retail · Nairobi, Kenya', desc:'Pan-African fashion marketplace connecting independent designers to global buyers.', score:72, readiness:'Series A', industry:'retail', tag:'Retail' },
+    ];
+
+    function renderSMECards(filter = 'all') {
+      const grid = document.getElementById('sme-grid');
+      const filtered = filter === 'all' ? smes : smes.filter(s => s.industry === filter);
+      grid.innerHTML = filtered.map(s => `
+        <div class="sme-card fade-up" data-industry="${s.industry}">
+          <div class="sme-card-header">
+            <div class="sme-logo" style="background:${s.color};">${s.id}</div>
+            <div class="sme-card-meta">
+              <h4>${s.name}</h4>
+              <p>${s.loc}</p>
+            </div>
+          </div>
+          <div class="sme-card-body">${s.desc}</div>
+          <div class="sme-card-footer">
+            <div class="big-score-pill">
+              <div class="score-val">${s.score}</div>
+              <div class="score-txt">BIG Score</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <div class="industry-tag">${s.tag}</div>
+              <div class="funding-badge">${s.readiness}</div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      // re-observe new cards
+      grid.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+    }
+
+    function filterSME(btn, cat) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderSMECards(cat);
+    }
+
+    renderSMECards();
+
+    // ── TWEAKS ──
+    const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+      "accentColor": "oklch(72% 0.18 75)",
+      "darkMode": true,
+      "navTransparent": true,
+      "showTrustBar": true
+    }/*EDITMODE-END*/;
+
+    // Register tweaks panel
+    window.addEventListener('message', e => {
+      if (e.data?.type === '__activate_edit_mode') showTweaks();
+      if (e.data?.type === '__deactivate_edit_mode') hideTweaks();
+    });
+    window.parent.postMessage({type:'__edit_mode_available'}, '*');
+
+    let tweaksPanel = null;
+    function showTweaks() {
+      if (tweaksPanel) { tweaksPanel.style.display = 'block'; return; }
+      tweaksPanel = document.createElement('div');
+      tweaksPanel.style.cssText = `
+        position:fixed; bottom:24px; right:24px; z-index:999;
+        background:#0f1f3d; border:1px solid rgba(255,255,255,0.12);
+        border-radius:16px; padding:20px; width:260px;
+        box-shadow:0 16px 48px rgba(0,0,0,0.5);
+        font-family:'DM Sans',sans-serif; color:#f8f7f4;
+      `;
+      tweaksPanel.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.9rem;">Tweaks</div>
+          <div onclick="hideTweaks()" style="cursor:pointer;color:#8a95a8;font-size:1.2rem;">×</div>
+        </div>
+        <div style="font-size:0.75rem;color:#8a95a8;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.08em;">Accent Color</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;">
+          ${[
+            ['oklch(72% 0.18 75)','Gold'],
+            ['oklch(62% 0.18 245)','Blue'],
+            ['oklch(62% 0.18 155)','Green'],
+            ['oklch(68% 0.18 320)','Purple'],
+          ].map(([c,n]) => `<div onclick="setAccent('${c}')" title="${n}" style="width:28px;height:28px;border-radius:6px;background:${c};cursor:pointer;border:2px solid transparent;" data-color="${c}"></div>`).join('')}
+        </div>
+        <div style="font-size:0.75rem;color:#8a95a8;margin-bottom:8px;text-transform:uppercase;letter-spacing:0.08em;">Layout</div>
+        <label style="display:flex;justify-content:space-between;align-items:center;font-size:0.875rem;cursor:pointer;margin-bottom:10px;">
+          Show Trust Bar
+          <input type="checkbox" id="tw-trust" checked onchange="toggleTrustBar(this.checked)" style="cursor:pointer;" />
+        </label>
+      `;
+      document.body.appendChild(tweaksPanel);
+    }
+
+    function hideTweaks() {
+      if (tweaksPanel) { tweaksPanel.style.display = 'none'; }
+      window.parent.postMessage({type:'__edit_mode_dismissed'}, '*');
+    }
+
+    function setAccent(color) {
+      document.documentElement.style.setProperty('--gold', color);
+      document.documentElement.style.setProperty('--gold2', color.replace('72%','62%').replace('0.18','0.17'));
+      window.parent.postMessage({type:'__edit_mode_set_keys', edits:{accentColor: color}}, '*');
+    }
+
+    function toggleTrustBar(show) {
+      document.getElementById('trust').style.display = show ? '' : 'none';
+      window.parent.postMessage({type:'__edit_mode_set_keys', edits:{showTrustBar: show}}, '*');
+    }
+  </script>
+</body>
+</html>
